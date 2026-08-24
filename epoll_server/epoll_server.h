@@ -6,6 +6,7 @@
 #include <stdatomic.h>
 #include <stdint.h>
 #include "timer_heap.h"
+#include "ring_buffer.h"
 #define MAX_EVENTS 1024
 #define BUFFER_SIZE 4096
 #define LISTENER_TAG UINT64_C(1)
@@ -15,6 +16,7 @@
  typedef struct {
     int fd;
     atomic_int ref;// 连接引用计数，确保在多线程环境下安全释放资源
+    atomic_int closed;
     size_t parsed_len;  // 本次已消费处理的请求字节数（供粘包平移）
     char request[MAX_REQUEST_SIZE + 1];
     size_t request_len;
@@ -23,7 +25,9 @@
     size_t response_sent;
     int keep_alive;
     uint64_t last_active_time;// 毫秒级最后活跃时间戳
+    RingBuffer in_buf;        // 环形输入缓冲区
 } Connection;
+
 
 typedef struct {
     int epoll_fd;

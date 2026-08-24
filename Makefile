@@ -1,5 +1,5 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -O2
+CFLAGS = -Wall -Wextra -g -O0 -fsanitize=address
 
 # 主程序目标和 CGI 目标
 MAIN_TARGET = epoll_server_project
@@ -24,8 +24,8 @@ LDLIBS = -lm
 all: $(MAIN_TARGET) $(CGI_TARGET)
 
 $(MAIN_TARGET): $(MAIN_OBJS)
-	$(CC) $(CFLAGS) -o $@ $(MAIN_OBJS) $(LDLIBS)
-
+	$(CC) $(CFLAGS) -o $@ $(MAIN_OBJS) $(LDLIBS) -fsanitize=address
+	
 $(CGI_TARGET): $(CGI_OBJS)
 	$(CC) $(CFLAGS) -o $@ $(CGI_OBJS) $(LDLIBS)
 

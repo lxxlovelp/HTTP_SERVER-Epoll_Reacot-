@@ -1,6 +1,7 @@
 #include "epoll_server.h"
 #include "../network/http.h"
 #include "Thread_pool.h"
+#include <stdint.h>
 #include <sys/eventfd.h>  
 #include <sys/socket.h>
 #include "function.h"
@@ -10,6 +11,7 @@
 #include "errno.h"
 #include <stdlib.h>
 #include <stdio.h>
+#include"ring_buffer.h"
 
 int queue_response(int epoll_fd, Connection *conn, size_t request_len)
 {
@@ -49,59 +51,29 @@ int queue_response(int epoll_fd, Connection *conn, size_t request_len)
     return NULL;
 }
 
-// 刷新最后活跃时间，并向最小堆中压入一个新定时器
-int read_client(int epoll_fd, Connection *conn,ThreadPool *pool,TimerHeap *heap)
-{
+ int read_client(int epoll_fd, Connection *conn, ThreadPool *pool, TimerHeap *heap) {
     for (;;) {
-        if (conn->request_len == MAX_REQUEST_SIZE) {// 请求缓冲区已满，无法继续读取
-            return -1;
-        }
-        ssize_t n = recv(conn->fd, conn->request + conn->request_len,
-                         MAX_REQUEST_SIZE - conn->request_len, 0);// 从客户端套接字读取数据到请求缓冲区
+        ssize_t n = rb_read_fd(&conn->in_buf, conn->fd);
         if (n > 0) {
-            conn->request_len += (size_t)n;
-            conn->request[conn->request_len] = '\0';
-            // 收到数据，刷新连接定时器
+            conn->last_active_time = get_current_time_ms();
             add_or_refresh_timer(heap, epoll_fd, conn);
-            
-            ssize_t request_len = complete_http_request(conn->request, conn->request_len);
-            if (request_len < 0) {
-                return -1;
-            }
-            if (request_len > 0) {
 
-                QueueResponseTask *task = malloc(sizeof(*task));
-                    if (task == NULL) {
-                        return -1;
-                    }
-                    task->epoll_fd = epoll_fd;
-                    task->conn = conn; 
-                    task->request_len = (size_t)request_len;
-                    atomic_fetch_add(&conn->ref, 1);   // worker 增加一个引用
-
-                if (threadpool_add_task(pool,  queue_response_task, task) != 0) {
-                    atomic_fetch_sub(&conn->ref, 1); // 添加失败，撤销引用
-                    free(task);
-                    return -1;
-                }
-                return 0;                // return queue_response(epoll_fd, conn, (size_t)request_len);
+            ssize_t req_len = complete_http_request_from_rb(&conn->in_buf);
+            if (req_len < 0) return -1;
+            if (req_len > 0) {
+                return dispatch_connection_task(epoll_fd, conn, (size_t)req_len, pool);
             }
-            continue;// 请求不完整，继续读取
+            continue;
         }
-        if (n == 0) {
-            return -1;
-        }
-        if (errno == EAGAIN || errno == EWOULDBLOCK) {// 非阻塞套接字没有数据可读，等待下一次可读事件
+        if (n == 0) return -1;
+        if (errno == EAGAIN || errno == EWOULDBLOCK) {
             struct epoll_event ev = {0};
             ev.events = EPOLLIN | EPOLLRDHUP | EPOLLONESHOT;
             ev.data.ptr = conn;
             epoll_ctl(epoll_fd, EPOLL_CTL_MOD, conn->fd, &ev);
             return 0;
         }
-        if (errno != EINTR) {// 如果不是被信号中断，打印错误信息并返回 -1
-            perror("recv");
-            return -1;
-        }
+        if (errno != EINTR) return -1;
     }
 }
 

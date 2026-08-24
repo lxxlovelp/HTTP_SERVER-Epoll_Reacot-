@@ -20,7 +20,7 @@ void swap_nodes(TimerNode *a, TimerNode *b) {
 void sift_up(TimerHeap *heap, size_t index) {
     while (index > 0) {
         size_t parent = (index - 1) / 2;
-        if (heap->array[index].expire_time >= heap->array[parent].expire_time) {
+        if (heap->array[index].expire_time >= heap->array[parent].expire_time) {// 如果当前节点比父亲节点到期晚，说明稳居上位，停止上浮
             break;
         }
         swap_nodes(&heap->array[index], &heap->array[parent]);
@@ -99,6 +99,7 @@ int timer_heap_get_next_timeout(TimerHeap *heap) {
     return (int)(expire - now);// 离最近的到期还剩多少毫秒，精准睡多久
 }
 
+// 处理堆顶到期任务
 void timer_heap_tick(TimerHeap *heap) {
     if (heap->size == 0) return;// 每次只看堆顶
     uint64_t now = get_current_time_ms();// 堆顶都没到期，后面的肯定更没到期，直接跳出
