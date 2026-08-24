@@ -156,3 +156,26 @@ int dispatch_task(int epoll_fd, Connection *conn, size_t request_len, ThreadPool
     }
     return 0;
 }
+
+static void *worker_handler(void *arg) {
+    TaskContext *ctx = (TaskContext *)arg;
+    int epoll_fd = ctx->epoll_fd;
+    Connection *conn = ctx->conn;
+
+    int rc = build_http_response(ctx->request_data, ctx->request_len, conn->fd,
+                                 &conn->response, &conn->response_len, &conn->keep_alive);
+    if (rc != HTTP_RESPONSE_READY || conn->response == NULL) {
+        close_connection(epoll_fd, conn);
+    } else {
+        struct epoll_event ev = {0};
+        ev.events = EPOLLOUT | EPOLLRDHUP | EPOLLONESHOT;
+        ev.data.ptr = conn;
+        if (epoll_ctl(epoll_fd, EPOLL_CTL_MOD, conn->fd, &ev) == -1) {
+            close_connection(epoll_fd, conn);
+        }
+    }
+
+    release_connection(conn);
+    free(ctx);
+    return NULL;
+}
