@@ -1,0 +1,268 @@
+[
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-g",
+      "-O0",
+      "-fsanitize=address",
+      "-Ilibs/usr/include",
+      "-Ilibs/usr/include/x86_64-linux-gnu",
+      "-c",
+      "-o",
+      "main.o",
+      "main.c"
+    ],
+    "directory": "/home/xingxinliao/project/HTTP_SERVER-Epoll_Reactor",
+    "file": "/home/xingxinliao/project/HTTP_SERVER-Epoll_Reactor/main.c",
+    "output": "/home/xingxinliao/project/HTTP_SERVER-Epoll_Reactor/main.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-g",
+      "-O0",
+      "-fsanitize=address",
+      "-Ilibs/usr/include",
+      "-Ilibs/usr/include/x86_64-linux-gnu",
+      "-c",
+      "-o",
+      "network/socket.o",
+      "network/socket.c"
+    ],
+    "directory": "/home/xingxinliao/project/HTTP_SERVER-Epoll_Reactor",
+    "file": "/home/xingxinliao/project/HTTP_SERVER-Epoll_Reactor/network/socket.c",
+    "output": "/home/xingxinliao/project/HTTP_SERVER-Epoll_Reactor/network/socket.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-g",
+      "-O0",
+      "-fsanitize=address",
+      "-Ilibs/usr/include",
+      "-Ilibs/usr/include/x86_64-linux-gnu",
+      "-c",
+      "-o",
+      "epoll_server/epoll_server.o",
+      "epoll_server/epoll_server.c"
+    ],
+    "directory": "/home/xingxinliao/project/HTTP_SERVER-Epoll_Reactor",
+    "file": "/home/xingxinliao/project/HTTP_SERVER-Epoll_Reactor/epoll_server/epoll_server.c",
+    "output": "/home/xingxinliao/project/HTTP_SERVER-Epoll_Reactor/epoll_server/epoll_server.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-g",
+      "-O0",
+      "-fsanitize=address",
+      "-Ilibs/usr/include",
+      "-Ilibs/usr/include/x86_64-linux-gnu",
+      "-c",
+      "-o",
+      "network/http.o",
+      "network/http.c"
+    ],
+    "directory": "/home/xingxinliao/project/HTTP_SERVER-Epoll_Reactor",
+    "file": "/home/xingxinliao/project/HTTP_SERVER-Epoll_Reactor/network/http.c",
+    "output": "/home/xingxinliao/project/HTTP_SERVER-Epoll_Reactor/network/http.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-g",
+      "-O0",
+      "-fsanitize=address",
+      "-Ilibs/usr/include",
+      "-Ilibs/usr/include/x86_64-linux-gnu",
+      "-c",
+      "-o",
+      "Tool/json.o",
+      "Tool/json.c"
+    ],
+    "directory": "/home/xingxinliao/project/HTTP_SERVER-Epoll_Reactor",
+    "file": "/home/xingxinliao/project/HTTP_SERVER-Epoll_Reactor/Tool/json.c",
+    "output": "/home/xingxinliao/project/HTTP_SERVER-Epoll_Reactor/Tool/json.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-g",
+      "-O0",
+      "-fsanitize=address",
+      "-Ilibs/usr/include",
+      "-Ilibs/usr/include/x86_64-linux-gnu",
+      "-c",
+      "-o",
+      "Tool/send.o",
+      "Tool/send.c"
+    ],
+    "directory": "/home/xingxinliao/project/HTTP_SERVER-Epoll_Reactor",
+    "file": "/home/xingxinliao/project/HTTP_SERVER-Epoll_Reactor/Tool/send.c",
+    "output": "/home/xingxinliao/project/HTTP_SERVER-Epoll_Reactor/Tool/send.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-g",
+      "-O0",
+      "-fsanitize=address",
+      "-Ilibs/usr/include",
+      "-Ilibs/usr/include/x86_64-linux-gnu",
+      "-c",
+      "-o",
+      "Tool/cJSON.o",
+      "Tool/cJSON.c"
+    ],
+    "directory": "/home/xingxinliao/project/HTTP_SERVER-Epoll_Reactor",
+    "file": "/home/xingxinliao/project/HTTP_SERVER-Epoll_Reactor/Tool/cJSON.c",
+    "output": "/home/xingxinliao/project/HTTP_SERVER-Epoll_Reactor/Tool/cJSON.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-g",
+      "-O0",
+      "-fsanitize=address",
+      "-Ilibs/usr/include",
+      "-Ilibs/usr/include/x86_64-linux-gnu",
+      "-c",
+      "-o",
+      "Tool/no_find.o",
+      "Tool/no_find.c"
+    ],
+    "directory": "/home/xingxinliao/project/HTTP_SERVER-Epoll_Reactor",
+    "file": "/home/xingxinliao/project/HTTP_SERVER-Epoll_Reactor/Tool/no_find.c",
+    "output": "/home/xingxinliao/project/HTTP_SERVER-Epoll_Reactor/Tool/no_find.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-g",
+      "-O0",
+      "-fsanitize=address",
+      "-Ilibs/usr/include",
+      "-Ilibs/usr/include/x86_64-linux-gnu",
+      "-c",
+      "-o",
+      "Tool/process_create.o",
+      "Tool/process_create.c"
+    ],
+    "directory": "/home/xingxinliao/project/HTTP_SERVER-Epoll_Reactor",
+    "file": "/home/xingxinliao/project/HTTP_SERVER-Epoll_Reactor/Tool/process_create.c",
+    "output": "/home/xingxinliao/project/HTTP_SERVER-Epoll_Reactor/Tool/process_create.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-g",
+      "-O0",
+      "-fsanitize=address",
+      "-Ilibs/usr/include",
+      "-Ilibs/usr/include/x86_64-linux-gnu",
+      "-c",
+      "-o",
+      "epoll_server/Thread_pool.o",
+      "epoll_server/Thread_pool.c"
+    ],
+    "directory": "/home/xingxinliao/project/HTTP_SERVER-Epoll_Reactor",
+    "file": "/home/xingxinliao/project/HTTP_SERVER-Epoll_Reactor/epoll_server/Thread_pool.c",
+    "output": "/home/xingxinliao/project/HTTP_SERVER-Epoll_Reactor/epoll_server/Thread_pool.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-g",
+      "-O0",
+      "-fsanitize=address",
+      "-Ilibs/usr/include",
+      "-Ilibs/usr/include/x86_64-linux-gnu",
+      "-c",
+      "-o",
+      "epoll_server/function.o",
+      "epoll_server/function.c"
+    ],
+    "directory": "/home/xingxinliao/project/HTTP_SERVER-Epoll_Reactor",
+    "file": "/home/xingxinliao/project/HTTP_SERVER-Epoll_Reactor/epoll_server/function.c",
+    "output": "/home/xingxinliao/project/HTTP_SERVER-Epoll_Reactor/epoll_server/function.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-g",
+      "-O0",
+      "-fsanitize=address",
+      "-Ilibs/usr/include",
+      "-Ilibs/usr/include/x86_64-linux-gnu",
+      "-c",
+      "-o",
+      "epoll_server/timer_heap.o",
+      "epoll_server/timer_heap.c"
+    ],
+    "directory": "/home/xingxinliao/project/HTTP_SERVER-Epoll_Reactor",
+    "file": "/home/xingxinliao/project/HTTP_SERVER-Epoll_Reactor/epoll_server/timer_heap.c",
+    "output": "/home/xingxinliao/project/HTTP_SERVER-Epoll_Reactor/epoll_server/timer_heap.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-g",
+      "-O0",
+      "-fsanitize=address",
+      "-Ilibs/usr/include",
+      "-Ilibs/usr/include/x86_64-linux-gnu",
+      "-c",
+      "-o",
+      "epoll_server/ring_buffer.o",
+      "epoll_server/ring_buffer.c"
+    ],
+    "directory": "/home/xingxinliao/project/HTTP_SERVER-Epoll_Reactor",
+    "file": "/home/xingxinliao/project/HTTP_SERVER-Epoll_Reactor/epoll_server/ring_buffer.c",
+    "output": "/home/xingxinliao/project/HTTP_SERVER-Epoll_Reactor/epoll_server/ring_buffer.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-g",
+      "-O0",
+      "-fsanitize=address",
+      "-Ilibs/usr/include",
+      "-Ilibs/usr/include/x86_64-linux-gnu",
+      "-c",
+      "-o",
+      "CGI/cgi_query.o",
+      "CGI/cgi_query.c"
+    ],
+    "directory": "/home/xingxinliao/project/HTTP_SERVER-Epoll_Reactor",
+    "file": "/home/xingxinliao/project/HTTP_SERVER-Epoll_Reactor/CGI/cgi_query.c",
+    "output": "/home/xingxinliao/project/HTTP_SERVER-Epoll_Reactor/CGI/cgi_query.o"
+  }
+]

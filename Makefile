@@ -17,7 +17,12 @@ CGI_SRCS = CGI/cgi_query.c
 MAIN_OBJS = $(MAIN_SRCS:.c=.o)
 CGI_OBJS = $(CGI_SRCS:.c=.o)
 
+#冒号 : 是告诉 gcc 不要自动补 lib 和 .so。
+#-lm LDLIBS = -L路径 -l库名 也就是：先告诉链接器去哪里找，再告诉它找什么。
 LDLIBS = -lm -Llibs/usr/lib/x86_64-linux-gnu -l:libssl.so.3 -l:libcrypto.so.3
+
+
+
 .PHONY: all clean
 
 all: $(MAIN_TARGET) $(CGI_TARGET)

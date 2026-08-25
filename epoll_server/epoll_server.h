@@ -28,8 +28,7 @@
     size_t response_sent;
     int keep_alive;
     uint64_t last_active_time;// 毫秒级最后活跃时间戳
-    RingBuffer in_buf;        // 环形输入缓冲区
-    
+    RingBuffer in_buf;        // 环形输入缓冲区   
     // SSL specific fields
     SSL *ssl;
     int ssl_state; // 0 = handshake, 1 = established

@@ -4,7 +4,6 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <openssl/ssl.h>
-
 #define RING_BUFFER_SIZE 8192 // 必须为 2 的幂次方
 
 typedef struct {
