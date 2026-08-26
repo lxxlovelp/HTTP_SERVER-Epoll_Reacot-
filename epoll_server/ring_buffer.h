@@ -6,6 +6,7 @@
 #include <openssl/ssl.h>
 #define RING_BUFFER_SIZE 8192 // 必须为 2 的幂次方
 
+// 环形缓冲区结构体
 typedef struct {
     char buf[RING_BUFFER_SIZE];
     uint64_t head; // 读索引 (绝对值单调递增)

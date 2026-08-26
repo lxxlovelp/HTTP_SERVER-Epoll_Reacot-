@@ -12,6 +12,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include"ring_buffer.h"
+#include "../network/http.h"
 
 int queue_response(int epoll_fd, Connection *conn, size_t request_len)
 {

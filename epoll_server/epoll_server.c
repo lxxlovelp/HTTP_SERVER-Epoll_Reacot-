@@ -206,7 +206,6 @@ int epoll_wait_loop(int epoll_fd, int listen_fd, ThreadPool *pool) {
 
         timer_heap_tick(timer_heap);
     }
-
     timer_heap_destroy(timer_heap);
     return 0;
 }
